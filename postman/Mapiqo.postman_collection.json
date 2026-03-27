@@ -1,0 +1,965 @@
+{
+	"info": {
+		"_postman_id": "f1a2b3c4-d5e6-7890-abcd-ef1234567890",
+		"name": "Mapiqo",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "BASE_URL",
+			"value": "{{BASE_URL}}"
+		}
+	],
+	"item": [
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "Client Email Register",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n\t\"email\": \"client@example.com\",\n\t\"password\": \"password123\",\n\t\"name\": \"Test Client\"\n}",
+							"options": { "raw": { "language": "json" } }
+						},
+						"url": {
+							"raw": "{{BASE_URL}}/auth/client-email-register",
+							"host": ["{{BASE_URL}}"],
+							"path": ["auth", "client-email-register"]
+						}
+					}
+				},
+				{
+					"name": "Owner Email Register",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n\t\"email\": \"owner@example.com\",\n\t\"password\": \"password123\",\n\t\"name\": \"Test Owner\"\n}",
+							"options": { "raw": { "language": "json" } }
+						},
+						"url": {
+							"raw": "{{BASE_URL}}/auth/owner-email-register",
+							"host": ["{{BASE_URL}}"],
+							"path": ["auth", "owner-email-register"]
+						}
+					}
+				},
+				{
+					"name": "Client Phone Register",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n\t\"phone\": \"+380991234567\",\n\t\"name\": \"Phone Client\"\n}",
+							"options": { "raw": { "language": "json" } }
+						},
+						"url": {
+							"raw": "{{BASE_URL}}/auth/client-phone-register",
+							"host": ["{{BASE_URL}}"],
+							"path": ["auth", "client-phone-register"]
+						}
+					}
+				},
+				{
+					"name": "Login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"const res = pm.response.json();",
+									"if (res.accessToken) {",
+									"    pm.environment.set('accessToken', res.accessToken);",
+									"}",
+									"if (res.refreshToken) {",
+									"    pm.environment.set('refreshToken', res.refreshToken);",
+									"}"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n\t\"email\": \"client@example.com\",\n\t\"password\": \"password123\"\n}",
+							"options": { "raw": { "language": "json" } }
+						},
+						"url": {
+							"raw": "{{BASE_URL}}/auth/login",
+							"host": ["{{BASE_URL}}"],
+							"path": ["auth", "login"]
+						}
+					}
+				},
+				{
+					"name": "Logout",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "x-refresh-token",
+								"value": "{{refreshToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{BASE_URL}}/auth/logout",
+							"host": ["{{BASE_URL}}"],
+							"path": ["auth", "logout"]
+						}
+					}
+				},
+				{
+					"name": "Verify Email",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n\t\"email\": \"client@example.com\",\n\t\"code\": \"123456\"\n}",
+							"options": { "raw": { "language": "json" } }
+						},
+						"url": {
+							"raw": "{{BASE_URL}}/auth/verify-email",
+							"host": ["{{BASE_URL}}"],
+							"path": ["auth", "verify-email"]
+						}
+					}
+				},
+				{
+					"name": "Verify Phone",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n\t\"phone\": \"+380991234567\",\n\t\"code\": \"123456\"\n}",
+							"options": { "raw": { "language": "json" } }
+						},
+						"url": {
+							"raw": "{{BASE_URL}}/auth/verify-phone",
+							"host": ["{{BASE_URL}}"],
+							"path": ["auth", "verify-phone"]
+						}
+					}
+				},
+				{
+					"name": "Refresh Token",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "x-refresh-token",
+								"value": "{{refreshToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{BASE_URL}}/auth/refresh-token",
+							"host": ["{{BASE_URL}}"],
+							"path": ["auth", "refresh-token"]
+						}
+					}
+				},
+				{
+					"name": "Google Login",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/auth/google/login",
+							"host": ["{{BASE_URL}}"],
+							"path": ["auth", "google", "login"]
+						}
+					}
+				},
+				{
+					"name": "Google Callback",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/auth/google/callback",
+							"host": ["{{BASE_URL}}"],
+							"path": ["auth", "google", "callback"]
+						}
+					}
+				},
+				{
+					"name": "Facebook Login",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/auth/facebook/login",
+							"host": ["{{BASE_URL}}"],
+							"path": ["auth", "facebook", "login"]
+						}
+					}
+				},
+				{
+					"name": "Facebook Callback",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/auth/facebook/callback",
+							"host": ["{{BASE_URL}}"],
+							"path": ["auth", "facebook", "callback"]
+						}
+					}
+				},
+				{
+					"name": "Mapiqo Admin Register",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n\t\"email\": \"admin@mapiqo.com\",\n\t\"password\": \"adminpass123\",\n\t\"name\": \"Mapiqo Admin\"\n}",
+							"options": { "raw": { "language": "json" } }
+						},
+						"url": {
+							"raw": "{{BASE_URL}}/auth/mapiqo-admin-register",
+							"host": ["{{BASE_URL}}"],
+							"path": ["auth", "mapiqo-admin-register"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Bookings",
+			"item": [
+				{
+					"name": "Get Unavailable",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/bookings/unavailable?serviceId=test-service-id&date=2026-04-01",
+							"host": ["{{BASE_URL}}"],
+							"path": ["bookings", "unavailable"],
+							"query": [
+								{ "key": "serviceId", "value": "test-service-id" },
+								{ "key": "date", "value": "2026-04-01" }
+							]
+						}
+					}
+				},
+				{
+					"name": "My Bookings",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{BASE_URL}}/bookings/my",
+							"host": ["{{BASE_URL}}"],
+							"path": ["bookings", "my"]
+						}
+					}
+				},
+				{
+					"name": "Create Booking",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n\t\"seatId\": \"{{testSeatId}}\",\n\t\"date\": \"2026-04-01\",\n\t\"startTime\": \"09:00\",\n\t\"endTime\": \"17:00\"\n}",
+							"options": { "raw": { "language": "json" } }
+						},
+						"url": {
+							"raw": "{{BASE_URL}}/bookings/create",
+							"host": ["{{BASE_URL}}"],
+							"path": ["bookings", "create"]
+						}
+					}
+				},
+				{
+					"name": "Remove Booking",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{BASE_URL}}/bookings/remove/{{testBookingId}}",
+							"host": ["{{BASE_URL}}"],
+							"path": ["bookings", "remove", "{{testBookingId}}"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Services",
+			"item": [
+				{
+					"name": "Get All Services",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/services/",
+							"host": ["{{BASE_URL}}"],
+							"path": ["services", ""]
+						}
+					}
+				},
+				{
+					"name": "My Services",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{BASE_URL}}/services/my",
+							"host": ["{{BASE_URL}}"],
+							"path": ["services", "my"]
+						}
+					}
+				},
+				{
+					"name": "Get Service By Name",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/services/my-service",
+							"host": ["{{BASE_URL}}"],
+							"path": ["services", "my-service"]
+						}
+					}
+				},
+				{
+					"name": "Create Service",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n\t\"name\": \"My Coworking Space\",\n\t\"description\": \"A great coworking space\",\n\t\"address\": \"123 Main St\"\n}",
+							"options": { "raw": { "language": "json" } }
+						},
+						"url": {
+							"raw": "{{BASE_URL}}/services/create-service",
+							"host": ["{{BASE_URL}}"],
+							"path": ["services", "create-service"]
+						}
+					}
+				},
+				{
+					"name": "Update Service",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n\t\"serviceId\": \"{{testServiceId}}\",\n\t\"name\": \"Updated Coworking\",\n\t\"description\": \"Updated description\"\n}",
+							"options": { "raw": { "language": "json" } }
+						},
+						"url": {
+							"raw": "{{BASE_URL}}/services/update-service",
+							"host": ["{{BASE_URL}}"],
+							"path": ["services", "update-service"]
+						}
+					}
+				},
+				{
+					"name": "Publish Service",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{BASE_URL}}/services/publish-service/{{testServiceId}}",
+							"host": ["{{BASE_URL}}"],
+							"path": ["services", "publish-service", "{{testServiceId}}"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Seats",
+			"item": [
+				{
+					"name": "Get Seats",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/seats/{{testServiceId}}",
+							"host": ["{{BASE_URL}}"],
+							"path": ["seats", "{{testServiceId}}"]
+						}
+					}
+				},
+				{
+					"name": "Add Seat",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n\t\"label\": \"A1\",\n\t\"x\": 100,\n\t\"y\": 200,\n\t\"floor\": 1\n}",
+							"options": { "raw": { "language": "json" } }
+						},
+						"url": {
+							"raw": "{{BASE_URL}}/seats/add-seat/{{testServiceId}}",
+							"host": ["{{BASE_URL}}"],
+							"path": ["seats", "add-seat", "{{testServiceId}}"]
+						}
+					}
+				},
+				{
+					"name": "Update Seat",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n\t\"seatId\": \"{{testSeatId}}\",\n\t\"label\": \"A2\",\n\t\"x\": 150,\n\t\"y\": 250\n}",
+							"options": { "raw": { "language": "json" } }
+						},
+						"url": {
+							"raw": "{{BASE_URL}}/seats/update-seat",
+							"host": ["{{BASE_URL}}"],
+							"path": ["seats", "update-seat"]
+						}
+					}
+				},
+				{
+					"name": "Remove Seat",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{BASE_URL}}/seats/remove-seat/{{testSeatId}}",
+							"host": ["{{BASE_URL}}"],
+							"path": ["seats", "remove-seat", "{{testSeatId}}"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Users",
+			"item": [
+				{
+					"name": "Get Me",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{BASE_URL}}/users/me",
+							"host": ["{{BASE_URL}}"],
+							"path": ["users", "me"]
+						}
+					}
+				},
+				{
+					"name": "Update Profile",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n\t\"name\": \"Updated Name\",\n\t\"phone\": \"+380991234567\"\n}",
+							"options": { "raw": { "language": "json" } }
+						},
+						"url": {
+							"raw": "{{BASE_URL}}/users/update-profile",
+							"host": ["{{BASE_URL}}"],
+							"path": ["users", "update-profile"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Super Admin",
+			"item": [
+				{
+					"name": "Get Users",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "Authorization", "value": "Bearer {{accessToken}}" }
+						],
+						"url": {
+							"raw": "{{BASE_URL}}/super/users?page=1&limit=10",
+							"host": ["{{BASE_URL}}"],
+							"path": ["super", "users"],
+							"query": [
+								{ "key": "page", "value": "1" },
+								{ "key": "limit", "value": "10" }
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Profiles",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "Authorization", "value": "Bearer {{accessToken}}" }
+						],
+						"url": {
+							"raw": "{{BASE_URL}}/super/profiles?page=1&limit=10",
+							"host": ["{{BASE_URL}}"],
+							"path": ["super", "profiles"],
+							"query": [
+								{ "key": "page", "value": "1" },
+								{ "key": "limit", "value": "10" }
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Verification Codes",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "Authorization", "value": "Bearer {{accessToken}}" }
+						],
+						"url": {
+							"raw": "{{BASE_URL}}/super/verification-codes?page=1&limit=10",
+							"host": ["{{BASE_URL}}"],
+							"path": ["super", "verification-codes"],
+							"query": [
+								{ "key": "page", "value": "1" },
+								{ "key": "limit", "value": "10" }
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Sessions",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "Authorization", "value": "Bearer {{accessToken}}" }
+						],
+						"url": {
+							"raw": "{{BASE_URL}}/super/sessions?page=1&limit=10",
+							"host": ["{{BASE_URL}}"],
+							"path": ["super", "sessions"],
+							"query": [
+								{ "key": "page", "value": "1" },
+								{ "key": "limit", "value": "10" }
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Services",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "Authorization", "value": "Bearer {{accessToken}}" }
+						],
+						"url": {
+							"raw": "{{BASE_URL}}/super/services?page=1&limit=10",
+							"host": ["{{BASE_URL}}"],
+							"path": ["super", "services"],
+							"query": [
+								{ "key": "page", "value": "1" },
+								{ "key": "limit", "value": "10" }
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Bookings",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "Authorization", "value": "Bearer {{accessToken}}" }
+						],
+						"url": {
+							"raw": "{{BASE_URL}}/super/bookings?page=1&limit=10",
+							"host": ["{{BASE_URL}}"],
+							"path": ["super", "bookings"],
+							"query": [
+								{ "key": "page", "value": "1" },
+								{ "key": "limit", "value": "10" }
+							]
+						}
+					}
+				},
+				{
+					"name": "Delete User",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{ "key": "Authorization", "value": "Bearer {{accessToken}}" }
+						],
+						"url": {
+							"raw": "{{BASE_URL}}/super/user/{{testUserId}}",
+							"host": ["{{BASE_URL}}"],
+							"path": ["super", "user", "{{testUserId}}"]
+						}
+					}
+				},
+				{
+					"name": "Delete Profile",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{ "key": "Authorization", "value": "Bearer {{accessToken}}" }
+						],
+						"url": {
+							"raw": "{{BASE_URL}}/super/profile/test-profile-id",
+							"host": ["{{BASE_URL}}"],
+							"path": ["super", "profile", "test-profile-id"]
+						}
+					}
+				},
+				{
+					"name": "Delete Verification Code",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{ "key": "Authorization", "value": "Bearer {{accessToken}}" }
+						],
+						"url": {
+							"raw": "{{BASE_URL}}/super/verification-code/test-vc-id",
+							"host": ["{{BASE_URL}}"],
+							"path": ["super", "verification-code", "test-vc-id"]
+						}
+					}
+				},
+				{
+					"name": "Delete Session",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{ "key": "Authorization", "value": "Bearer {{accessToken}}" }
+						],
+						"url": {
+							"raw": "{{BASE_URL}}/super/session/test-session-id",
+							"host": ["{{BASE_URL}}"],
+							"path": ["super", "session", "test-session-id"]
+						}
+					}
+				},
+				{
+					"name": "Delete Service",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{ "key": "Authorization", "value": "Bearer {{accessToken}}" }
+						],
+						"url": {
+							"raw": "{{BASE_URL}}/super/service/{{testServiceId}}",
+							"host": ["{{BASE_URL}}"],
+							"path": ["super", "service", "{{testServiceId}}"]
+						}
+					}
+				},
+				{
+					"name": "Delete Booking",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{ "key": "Authorization", "value": "Bearer {{accessToken}}" }
+						],
+						"url": {
+							"raw": "{{BASE_URL}}/super/booking/{{testBookingId}}",
+							"host": ["{{BASE_URL}}"],
+							"path": ["super", "booking", "{{testBookingId}}"]
+						}
+					}
+				},
+				{
+					"name": "Delete All Users",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{ "key": "Authorization", "value": "Bearer {{accessToken}}" }
+						],
+						"url": {
+							"raw": "{{BASE_URL}}/super/users/all",
+							"host": ["{{BASE_URL}}"],
+							"path": ["super", "users", "all"]
+						}
+					}
+				},
+				{
+					"name": "Delete All Profiles",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{ "key": "Authorization", "value": "Bearer {{accessToken}}" }
+						],
+						"url": {
+							"raw": "{{BASE_URL}}/super/profiles/all",
+							"host": ["{{BASE_URL}}"],
+							"path": ["super", "profiles", "all"]
+						}
+					}
+				},
+				{
+					"name": "Delete All Verification Codes",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{ "key": "Authorization", "value": "Bearer {{accessToken}}" }
+						],
+						"url": {
+							"raw": "{{BASE_URL}}/super/verification-codes/all",
+							"host": ["{{BASE_URL}}"],
+							"path": ["super", "verification-codes", "all"]
+						}
+					}
+				},
+				{
+					"name": "Delete All Sessions",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{ "key": "Authorization", "value": "Bearer {{accessToken}}" }
+						],
+						"url": {
+							"raw": "{{BASE_URL}}/super/sessions/all",
+							"host": ["{{BASE_URL}}"],
+							"path": ["super", "sessions", "all"]
+						}
+					}
+				},
+				{
+					"name": "Delete All Services",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{ "key": "Authorization", "value": "Bearer {{accessToken}}" }
+						],
+						"url": {
+							"raw": "{{BASE_URL}}/super/services/all",
+							"host": ["{{BASE_URL}}"],
+							"path": ["super", "services", "all"]
+						}
+					}
+				},
+				{
+					"name": "Delete All Bookings",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{ "key": "Authorization", "value": "Bearer {{accessToken}}" }
+						],
+						"url": {
+							"raw": "{{BASE_URL}}/super/bookings/all",
+							"host": ["{{BASE_URL}}"],
+							"path": ["super", "bookings", "all"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Health",
+			"item": [
+				{
+					"name": "Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/health/",
+							"host": ["{{BASE_URL}}"],
+							"path": ["health", ""]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Location",
+			"item": [
+				{
+					"name": "Search Location",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/location?search=Kyiv",
+							"host": ["{{BASE_URL}}"],
+							"path": ["location"],
+							"query": [
+								{ "key": "search", "value": "Kyiv" }
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Services Map",
+			"item": [
+				{
+					"name": "Get Service Map",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/services-map/{{testServiceId}}",
+							"host": ["{{BASE_URL}}"],
+							"path": ["services-map", "{{testServiceId}}"]
+						}
+					}
+				},
+				{
+					"name": "Create Map",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "Bearer {{accessToken}}" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n\t\"serviceId\": \"{{testServiceId}}\",\n\t\"imageUrl\": \"https://example.com/map.png\",\n\t\"lat\": 50.4501,\n\t\"lng\": 30.5234,\n\t\"zoom\": 15\n}",
+							"options": { "raw": { "language": "json" } }
+						},
+						"url": {
+							"raw": "{{BASE_URL}}/services-map/create-map",
+							"host": ["{{BASE_URL}}"],
+							"path": ["services-map", "create-map"]
+						}
+					}
+				},
+				{
+					"name": "Update Map",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{ "key": "Authorization", "value": "Bearer {{accessToken}}" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n\t\"mapId\": \"test-map-id\",\n\t\"imageUrl\": \"https://example.com/map-v2.png\",\n\t\"lat\": 50.4501,\n\t\"lng\": 30.5234,\n\t\"zoom\": 16\n}",
+							"options": { "raw": { "language": "json" } }
+						},
+						"url": {
+							"raw": "{{BASE_URL}}/services-map/update-map",
+							"host": ["{{BASE_URL}}"],
+							"path": ["services-map", "update-map"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Owners",
+			"item": [
+				{
+					"name": "Create Admin",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Authorization", "value": "Bearer {{accessToken}}" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n\t\"email\": \"newadmin@example.com\",\n\t\"password\": \"adminpass123\",\n\t\"name\": \"New Admin\"\n}",
+							"options": { "raw": { "language": "json" } }
+						},
+						"url": {
+							"raw": "{{BASE_URL}}/owners/create-admin",
+							"host": ["{{BASE_URL}}"],
+							"path": ["owners", "create-admin"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Clients",
+			"item": [
+				{
+					"name": "Get All Service Clients",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "Authorization", "value": "Bearer {{accessToken}}" }
+						],
+						"url": {
+							"raw": "{{BASE_URL}}/clients/all-service-clients/{{testServiceId}}",
+							"host": ["{{BASE_URL}}"],
+							"path": ["clients", "all-service-clients", "{{testServiceId}}"]
+						}
+					}
+				}
+			]
+		}
+	]
+}

@@ -3,7 +3,7 @@
 **Project:** Mapiqo SaaS Booking Platform
 **Version:** 1.0.0
 **Date:** 2026-03-24
-**Author:** Vlad
+**Author:** Vladyslav Strelbytskyi
 **Stack:** NestJS + React + PostgreSQL + Prisma
 
 ---
@@ -129,12 +129,13 @@
 
 | Role | Responsibility |
 |------|---------------|
-| Vlad (QA) | Test strategy, plan, test case design, execution, bug reporting |
-| Vitaliy (Full Stack) | Unit tests, integration tests, bug fixes |
-| Roman, Adam (Backend) | API testing support, bug fixes |
-| Elik, Volodya (Frontend) | UI testing support, bug fixes |
-| Pasha (Project Lead) | Test plan approval, go/no-go decision |
-| Marta (Designer) | UI/UX acceptance, responsive design review |
+| Vladyslav Strelbytskyi (QA) | Test strategy, plan, test case design, execution, bug reporting |
+| Vitalii Sysak (Frontend Developer) | Unit tests, integration tests, bug fixes |
+| Roman Sukhai, Volodymyr Davybida (Backend Developers) | API testing support, bug fixes |
+| Adam Ohorodnik (Frontend Developer) | UI testing support, bug fixes |
+| Pavlo Furhalo (Project Manager) | Test plan approval, go/no-go decision |
+| Nikita Volskyi (Business Analyst) | Requirements validation, test plan review |
+| Marta Snitynska (Designer) | UI/UX acceptance, responsive design review |
 
 ---
 
@@ -177,8 +178,8 @@
 
 ### 2.4 Resources
 
-- Vlad (QA), Vitaliy (Full Stack), Roman & Adam (Backend), Elik & Volodya (Frontend)
-- Pasha (Project Lead) — approvals, Marta (Designer) — UI/UX review
+- Vladyslav Strelbytskyi (QA), Vitalii Sysak (Frontend Developer), Roman Sukhai & Volodymyr Davybida (Backend Developers), Adam Ohorodnik (Frontend Developer)
+- Pavlo Furhalo (Project Manager) — approvals, Nikita Volskyi (Business Analyst) — requirements, Marta Snitynska (Designer) — UI/UX review
 - Staging server with seeded data
 - Postman collection (shared workspace)
 - Playwright test suite in `e2e/` directory
@@ -393,7 +394,7 @@
 
 **Execution ID:** TE-001
 **Environment:** Staging (staging.mapiqo.com)
-**Tester:** Vlad (QA)
+**Tester:** Vladyslav Strelbytskyi (QA)
 **Date Range:** 2026-03-15 to 2026-03-23
 **Build:** v1.0.0-rc.3
 
@@ -589,7 +590,7 @@ Rationale: 2 critical bugs (double booking, XSS) and 3 high-severity bugs remain
 | **Found in** | AUTH-006 |
 | **Status** | Open |
 | **Environment** | Staging, v1.0.0-rc.3 |
-| **Reporter** | Vlad |
+| **Reporter** | Vladyslav Strelbytskyi |
 | **Date** | 2026-03-15 |
 
 **Description:**
@@ -618,7 +619,7 @@ When verifying a phone-registered user, the `verify-phone` endpoint attempts to 
 | **Found in** | AUTH-017 |
 | **Status** | Open |
 | **Environment** | Staging, v1.0.0-rc.3 |
-| **Reporter** | Vlad |
+| **Reporter** | Vladyslav Strelbytskyi |
 | **Date** | 2026-03-15 |
 
 **Description:**
@@ -648,7 +649,7 @@ The email verification endpoint does not check the `createdAt` timestamp of the 
 | **Found in** | BOOK-005 |
 | **Status** | Open |
 | **Environment** | Staging, v1.0.0-rc.3 |
-| **Reporter** | Vlad |
+| **Reporter** | Vladyslav Strelbytskyi |
 | **Date** | 2026-03-16 |
 
 **Description:**
@@ -679,7 +680,7 @@ When two concurrent POST `/bookings/create` requests are sent for the same seat 
 | **Found in** | BOOK-008 |
 | **Status** | Open |
 | **Environment** | Staging, v1.0.0-rc.3 |
-| **Reporter** | Vlad |
+| **Reporter** | Vladyslav Strelbytskyi |
 | **Date** | 2026-03-16 |
 
 **Description:**
@@ -708,7 +709,7 @@ The `/bookings/create` endpoint does not validate that the `seatId` actually bel
 | **Found in** | SVC-007, SVC-008 |
 | **Status** | Open |
 | **Environment** | Staging, v1.0.0-rc.3 |
-| **Reporter** | Vlad |
+| **Reporter** | Vladyslav Strelbytskyi |
 | **Date** | 2026-03-18 |
 
 **Description:**
@@ -738,7 +739,7 @@ The `/services/publish-service/:serviceId` endpoint does not check whether the s
 | **Found in** | UI-005 |
 | **Status** | Open |
 | **Environment** | Staging, Chrome 124 |
-| **Reporter** | Vlad |
+| **Reporter** | Vladyslav Strelbytskyi |
 | **Date** | 2026-03-20 |
 
 **Description:**
@@ -767,7 +768,7 @@ On the service booking page, the Leaflet map sometimes shows grey tiles on first
 | **Found in** | UI-012 |
 | **Status** | Open |
 | **Environment** | Staging, Chrome DevTools mobile (375x812) |
-| **Reporter** | Vlad |
+| **Reporter** | Vladyslav Strelbytskyi |
 | **Date** | 2026-03-20 |
 
 **Description:**
@@ -796,7 +797,7 @@ On mobile viewports (≤ 480px width), the seat map image and seat markers overf
 | **Found in** | SEC-002 |
 | **Status** | Open |
 | **Environment** | Staging, v1.0.0-rc.3 |
-| **Reporter** | Vlad |
+| **Reporter** | Vladyslav Strelbytskyi |
 | **Date** | 2026-03-21 |
 
 **Description:**
@@ -828,7 +829,7 @@ An OWNER can create a service with a name containing malicious HTML/JavaScript. 
 | **Found in** | SEC-007 |
 | **Status** | Open |
 | **Environment** | Staging, v1.0.0-rc.3 |
-| **Reporter** | Vlad |
+| **Reporter** | Vladyslav Strelbytskyi |
 | **Date** | 2026-03-21 |
 
 **Description:**
@@ -1132,10 +1133,10 @@ npx lighthouse http://localhost:3000 --output html --output-path tests/lighthous
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
-| 1.0 | 2026-03-10 | Vlad | Initial test strategy and plan |
-| 1.1 | 2026-03-14 | Vlad | Test cases finalized (92 cases) |
-| 1.2 | 2026-03-20 | Vlad | UI/E2E test cases added |
-| 1.3 | 2026-03-22 | Vlad | Performance test results added |
-| 1.4 | 2026-03-24 | Vlad | Execution results, bug reports, final report |
-| 1.5 | 2026-03-25 | Vlad | Added Test Artifacts (Section 12), Risk & Mitigation Table (Section 13) |
+| 1.0 | 2026-03-10 | Vladyslav Strelbytskyi | Initial test strategy and plan |
+| 1.1 | 2026-03-14 | Vladyslav Strelbytskyi | Test cases finalized (92 cases) |
+| 1.2 | 2026-03-20 | Vladyslav Strelbytskyi | UI/E2E test cases added |
+| 1.3 | 2026-03-22 | Vladyslav Strelbytskyi | Performance test results added |
+| 1.4 | 2026-03-24 | Vladyslav Strelbytskyi | Execution results, bug reports, final report |
+| 1.5 | 2026-03-25 | Vladyslav Strelbytskyi | Added Test Artifacts (Section 12), Risk & Mitigation Table (Section 13) |
 
